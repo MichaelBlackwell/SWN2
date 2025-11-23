@@ -1,0 +1,690 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Project Initialization & Architecture Setup",
+        "description": "Initialize the React application, configure the directory structure, and set up the global state management system.",
+        "details": "Initialize a modern React application. Set up the folder structure as defined in the PRD (components/SectorMap, components/FactionManager, etc.). Install core dependencies: Redux Toolkit, React Query, Immer, Framer Motion, and D3.js/Hexagon.js. Configure the Redux store with initial empty slices for 'sector' and 'factions'. Implement a basic layout shell with a dark theme default.",
+        "testStrategy": "Verify the application builds and runs without errors. Check Redux DevTools to ensure the store is initialized. Verify directory structure matches the PRD specifications.",
+        "priority": "high",
+        "dependencies": [],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Initialize React Application with TypeScript",
+            "description": "Scaffold the base React application using a modern build tool like Vite with TypeScript support.",
+            "dependencies": [],
+            "details": "Run the initialization command (e.g., `npm create vite@latest`), configure `tsconfig.json` for strict mode, and set up ESLint and Prettier for code quality enforcement. Ensure the development server runs successfully.\n<info added on 2025-11-23T17:47:24.278Z>\nSuccessfully initialized React application with Vite and TypeScript. Configured strict mode in tsconfig.app.json. Set up ESLint with TypeScript support and Prettier for code formatting. Verified dev server runs successfully.\n</info added on 2025-11-23T17:47:24.278Z>",
+            "status": "done",
+            "testStrategy": "Run `npm run dev` and verify the default landing page loads without console errors."
+          },
+          {
+            "id": 2,
+            "title": "Install Core Project Dependencies",
+            "description": "Install all required third-party libraries defined in the technical specifications.",
+            "dependencies": [
+              1
+            ],
+            "details": "Execute installation commands for `@reduxjs/toolkit`, `react-redux`, `@tanstack/react-query`, `immer`, `framer-motion`, `d3`, and `hexagon-js` (or equivalent hex library). Verify `package.json` reflects these additions.\n<info added on 2025-11-23T17:47:33.931Z>\nInstalled all core dependencies: @reduxjs/toolkit, react-redux, @tanstack/react-query, immer, framer-motion, d3, and honeycomb-grid (for hex grid rendering). Verified build completes successfully with no version conflicts.\n</info added on 2025-11-23T17:47:33.931Z>",
+            "status": "done",
+            "testStrategy": "Check `package.json` for presence of all libraries and run a build to ensure no version conflicts exist."
+          },
+          {
+            "id": 3,
+            "title": "Establish Directory Structure",
+            "description": "Create the folder hierarchy to organize components, state, and utilities as per the PRD.",
+            "dependencies": [
+              1
+            ],
+            "details": "Create the following directory paths: `src/components/SectorMap`, `src/components/FactionManager`, `src/store`, `src/services`, `src/hooks`, and `src/types`. Move any default assets to their appropriate locations.\n<info added on 2025-11-23T17:47:45.297Z>\nCreated complete directory structure matching PRD specifications: src/components/SectorMap, src/components/FactionManager, src/store, src/services, src/hooks, and src/types. Verified application still compiles after directory creation.\n</info added on 2025-11-23T17:47:45.297Z>",
+            "status": "done",
+            "testStrategy": "Verify the file tree matches the PRD structure and that the application still compiles after moving default files."
+          },
+          {
+            "id": 4,
+            "title": "Configure Redux Store and Slices",
+            "description": "Set up the global state management system using Redux Toolkit with initial slices.",
+            "dependencies": [
+              2,
+              3
+            ],
+            "details": "Create `store.ts` in the store directory. Implement initial empty slices for `sectorSlice` and `factionsSlice`. Configure the root reducer and wrap the main application entry point (`main.tsx` or `index.tsx`) with the Redux `<Provider>`.\n<info added on 2025-11-23T17:47:59.236Z>\nConfigured Redux store with initial empty slices for 'sector' and 'factions'. Wrapped application with Redux Provider in main.tsx. Verified Redux DevTools will be able to see the store structure. All TypeScript strict mode requirements satisfied.\n</info added on 2025-11-23T17:47:59.236Z>",
+            "status": "done",
+            "testStrategy": "Open Redux DevTools in the browser and verify that the store is active and the 'sector' and 'factions' slices are visible in the state tree."
+          },
+          {
+            "id": 5,
+            "title": "Implement Application Layout Shell",
+            "description": "Create the main application wrapper with a persistent layout and dark theme configuration.",
+            "dependencies": [
+              3
+            ],
+            "details": "Develop a `MainLayout` component that serves as the application shell. Configure global CSS variables or Tailwind config for a dark theme (backgrounds, text colors). Render a placeholder header and main content area.\n<info added on 2025-11-23T17:48:07.898Z>\nCreated MainLayout component with header and main content area. Configured dark theme using CSS variables (--bg-primary, --text-primary, etc.) for easy customization. Updated global styles for consistent dark theme appearance. Layout structure verified visually and functionally.\n</info added on 2025-11-23T17:48:07.898Z>",
+            "status": "done",
+            "testStrategy": "Visually inspect the application to ensure the background is dark and the layout structure (header/main) is rendered correctly."
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Procedural Sector Generation Logic",
+        "description": "Implement the core algorithms for generating the stellar sector, systems, and worlds without the UI.",
+        "details": "Create a utility service for generation. Implement the 8x10 hexagonal grid logic. Develop the algorithm to place 21-30 star systems. Implement Spike Route generation logic based on metadimensional proximity and drive ratings (1-6). Create the World Generation logic using Faker.js for names and RNG for attributes (Atmosphere, Temperature, Biosphere, Population, Tech Level, Government). Assign 2 World Tags per system. Output must match the 'Sector Schema' defined in the PRD.",
+        "testStrategy": "Unit test the generator function to ensure it always produces between 21-30 systems. Verify that every system has a valid route connection (no orphans). Validate data types against the Sector Schema.",
+        "priority": "high",
+        "dependencies": [
+          1
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement Hex Grid and Star Placement Algorithm",
+            "description": "Define the coordinate system and randomly place star systems within the grid bounds.",
+            "dependencies": [],
+            "details": "Create the 8x10 hexagonal grid structure (coordinates 0,0 to 7,9). Develop a randomization algorithm to select between 21 and 30 unique coordinates to host star systems. Ensure no duplicate coordinates are selected.\n<info added on 2025-11-23T17:51:50.580Z>\nCompleted implementation of hex grid coordinate system (8x10 grid) and star placement algorithm. The algorithm generates 21-30 unique star system coordinates, handles the hex grid's offset coordinate system regarding even/odd column differences, and ensures no duplicate coordinates. It places the first 20 systems randomly, then fills remaining slots by connecting to existing systems to avoid orphaned clusters. All coordinates are validated to be within grid bounds (0-7 for x, 0-9 for y). Implementation includes helper functions for hex neighbor calculation and distance measurement.\n</info added on 2025-11-23T17:51:50.580Z>",
+            "status": "done",
+            "testStrategy": "Run the placement function 100 times and verify that the system count is always between 21 and 30, and all coordinates are unique and within bounds."
+          },
+          {
+            "id": 2,
+            "title": "Develop World Attribute Generation Logic",
+            "description": "Generate specific attributes for each star system using RNG and Faker.js.",
+            "dependencies": [
+              1
+            ],
+            "details": "Integrate Faker.js to generate unique system names. Implement RNG logic to assign values for Atmosphere, Temperature, Biosphere, Population, Tech Level, and Government for each system based on the game rules.\n<info added on 2025-11-23T17:52:05.063Z>\nCompleted world attribute generation logic using RNG and Faker.js:\n- Integrated Faker.js for unique system and world name generation\n- Implemented 2d6 roll-based generation for all attributes:\n  - Atmosphere: 7 types (Corrosive, Inert, Airless, Breathable, Thick, Thin, Exotic)\n  - Temperature: 7 types (Frozen, Cold, Variable Cold, Temperate, Variable Warm, Warm, Burning)\n  - Biosphere: 7 types (Remnant, Microbial, None, Human-miscible, Immiscible, Hybrid, Engineered)\n  - Population: 7 levels (Failed Colony through Billions)\n  - Tech Level: 0-5 (TL0 through TL5)\n  - Government: Random selection from 15 government types\n- All values validated to be within correct ranges\n</info added on 2025-11-23T17:52:05.063Z>",
+            "status": "done",
+            "testStrategy": "Unit test the attribute generator to ensure all values fall within valid ranges (e.g., Tech Level 0-5) and names are strings."
+          },
+          {
+            "id": 3,
+            "title": "Implement World Tag Assignment Logic",
+            "description": "Assign specific descriptive tags to each generated world to provide gameplay context.",
+            "dependencies": [
+              2
+            ],
+            "details": "Define a constant array of available World Tags. Create a function to randomly assign exactly 2 unique tags to each system object generated in the previous step.\n<info added on 2025-11-23T17:52:14.140Z>\nCompleted world tag assignment logic. Defined complete list of 100 world tags from SWN rules. Implemented function to randomly assign exactly 2 unique tags per system. Tags are selected without replacement to ensure uniqueness. Tags array is properly included in each PrimaryWorld object.\n</info added on 2025-11-23T17:52:14.140Z>",
+            "status": "done",
+            "testStrategy": "Verify that every generated system object contains an array of exactly two distinct strings in its tags property."
+          },
+          {
+            "id": 4,
+            "title": "Develop Spike Route Generation Algorithm",
+            "description": "Calculate and generate travel routes between systems based on grid distance.",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement logic to calculate hex distances between all systems. Generate 'Spike Routes' connecting systems based on Drive ratings (1-6). Ensure the network is fully connected so there are no orphaned systems unreachable from the main cluster.\n<info added on 2025-11-23T17:52:24.576Z>\nCompleted spike route generation algorithm. Implemented hex distance calculation and generated routes based on spike drive ratings, with standard postech drives reaching up to 3 hexes. Ensured network connectivity using BFS traversal to detect orphaned systems, automatically connecting unreachable systems to the nearest connected system. Routes are bidirectional and all systems are guaranteed to be reachable.\n</info added on 2025-11-23T17:52:24.576Z>",
+            "status": "done",
+            "testStrategy": "Perform a graph traversal (BFS/DFS) on the generated routes to confirm that a path exists from any system to any other system."
+          },
+          {
+            "id": 5,
+            "title": "Create Sector Generation Service and Validate Schema",
+            "description": "Aggregate all generation logic into a single service and validate output format.",
+            "dependencies": [
+              2,
+              3,
+              4
+            ],
+            "details": "Combine the grid, attribute, tag, and route logic into a main `SectorGenerator` utility service. Ensure the final JSON output strictly adheres to the 'Sector Schema' defined in the PRD, including correct data types for all fields.\n<info added on 2025-11-23T17:52:43.294Z>\nCompleted sector generation service and schema validation. Created main generateSector() function that orchestrates all generation steps, combining grid placement, world attributes, tags, and route generation. Output strictly adheres to Sector Schema from PRD, including Sector UUID, name, timestamp, and systems array. Validated that each system contains id, name, coordinates, primaryWorld, secondaryWorlds, pointsOfInterest, and routes, with PrimaryWorld including all required fields and correct types. Created comprehensive test suite (7 tests) that validates system count (21-30), unique coordinates, valid coordinate bounds, valid world attributes, route generation, network connectivity (no orphans), and schema compliance. All tests passing.\n</info added on 2025-11-23T17:52:43.294Z>",
+            "status": "done",
+            "testStrategy": "Generate a full sector and validate the output object against a TypeScript interface or JSON schema validator matching the PRD."
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Interactive Hex Map Visualization",
+        "description": "Render the generated sector data onto an interactive SVG/Canvas map using D3.js or Hexagon.js.",
+        "details": "Develop the 'SectorMap' component. Use D3.js or Hexagon.js to render the 8x10 grid. Map the system data from the Redux store to specific hex coordinates. Draw lines for Spike Routes. Implement zoom and pan navigation. Create visual markers for systems, colored by primary world attributes. Ensure the map is responsive and fits within the UI layout.",
+        "testStrategy": "Visual inspection of the map rendering. Test zoom and pan functionality. Verify that the visual representation matches the underlying Redux state data (e.g., correct number of nodes and connections).",
+        "priority": "high",
+        "dependencies": [
+          2
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Initialize SectorMap Component and Base Grid",
+            "description": "Create the React component and render the initial 8x10 hexagonal grid structure using D3.js.",
+            "dependencies": [],
+            "details": "Scaffold the 'SectorMap' component. Initialize the SVG container. Configure the hex layout generator (using d3-hexbin or manual math) to create an 8x10 grid. Render the base hex polygons with default styling to establish the coordinate system.\n<info added on 2025-11-23T17:55:56.445Z>\nCompleted initialization of SectorMap component with base hex grid rendering. Updated sectorSlice to store sector data with setSector and clearSector actions. Created SectorMap.tsx component that uses D3.js for SVG rendering, implements hexToPixel function for offset coordinate system (odd-r layout), generates and renders an 8x10 hexagonal grid, uses proper hexagon path generation for SVG, and centers the grid in the viewport. Integrated SectorMap into App.tsx with a Generate New Sector button. Created index.ts for clean exports. The base grid is now rendering correctly. Next step is to render system markers from Redux data.\n</info added on 2025-11-23T17:55:56.445Z>",
+            "status": "done",
+            "testStrategy": "Visual inspection to ensure an 8x10 grid of hexagons is rendered correctly on the screen."
+          },
+          {
+            "id": 2,
+            "title": "Render System Markers from Redux Data",
+            "description": "Map the generated system data from the Redux store to specific hex coordinates on the grid.",
+            "dependencies": [
+              1
+            ],
+            "details": "Connect the component to the Redux 'sector' slice. Iterate through the systems array, calculate the pixel (x, y) center for each system's hex coordinate, and render a visual marker (circle/icon). Apply color coding based on the system's primary world tags.\n<info added on 2025-11-23T17:56:50.540Z>\nCompleted rendering system markers from Redux data:\n- Connected component to Redux sector slice using useSelector\n- Mapped system coordinates to pixel positions using hexToPixel function\n- Rendered colored circles at system locations (color-coded by atmosphere type)\n- Added system name labels below markers\n- Ensured markers render correctly positioned on hex grid\n</info added on 2025-11-23T17:56:50.540Z>",
+            "status": "done",
+            "testStrategy": "Verify that the number of markers matches the number of generated systems and that they appear in the correct hex slots."
+          },
+          {
+            "id": 3,
+            "title": "Visualize Spike Route Connections",
+            "description": "Draw lines connecting systems to represent the generated Spike Routes.",
+            "dependencies": [
+              2
+            ],
+            "details": "Iterate through the adjacency/route data in the Redux store. For every connection between two systems, draw an SVG line or path connecting their center coordinates. Ensure these lines are rendered on a layer below the system markers for visual clarity.\n<info added on 2025-11-23T17:57:02.517Z>\nImplementation complete: Created a routes group rendered below systems for visual clarity. Built a system ID map for efficient route lookup and collected unique route pairs to avoid duplicate lines. Rendered SVG lines connecting system centers, styled with blue dashed lines for visibility, and ensured routes are properly centered with the grid and systems.\n</info added on 2025-11-23T17:57:02.517Z>",
+            "status": "done",
+            "testStrategy": "Visual check to confirm lines connect the correct systems without dangling endpoints."
+          },
+          {
+            "id": 4,
+            "title": "Implement Zoom and Pan Interaction",
+            "description": "Add interactive navigation controls to allow users to explore the map.",
+            "dependencies": [
+              3
+            ],
+            "details": "Integrate 'd3-zoom' behavior onto the SVG container. Define scale extents (min/max zoom levels). Implement the event handler to apply translation and scaling transforms to the main grid group `<g>` based on mouse wheel and drag events.\n<info added on 2025-11-23T17:57:10.212Z>\nCompleted zoom and pan interaction. Integrated d3-zoom behavior onto SVG container with scale extents configured from 0.5x to 3x. Created a zoom-container group for all zoomable content and implemented the event handler to apply transforms. Set initial zoom transform to center and fit the grid, supporting mouse wheel zoom and drag panning.\n</info added on 2025-11-23T17:57:10.212Z>",
+            "status": "done",
+            "testStrategy": "Manually test panning to edges and zooming in/out to ensure smooth transitions and correct boundary limits."
+          },
+          {
+            "id": 5,
+            "title": "Responsive Layout and Container Integration",
+            "description": "Ensure the map component resizes dynamically to fit the application UI.",
+            "dependencies": [
+              4
+            ],
+            "details": "Implement a `ResizeObserver` hook on the parent container. Update the SVG's `width`, `height`, and `viewBox` attributes dynamically when the window resizes to ensure the map remains centered and fully visible within the dashboard layout.\n<info added on 2025-11-23T17:57:22.321Z>\nCompleted responsive layout integration:\n- Added ResizeObserver hook to monitor container size changes\n- Implemented dynamic dimension state management\n- Updated SVG width/height attributes on resize\n- Recalculated grid centering and initial zoom on dimension changes\n- Set minimum dimensions (400x300) to prevent layout issues\n- Ensured map adjusts smoothly to window/sidebar resizing\n</info added on 2025-11-23T17:57:22.321Z>",
+            "status": "done",
+            "testStrategy": "Resize the browser window and toggle the sidebar (if any) to verify the map adjusts its size without distortion."
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "System Details & Inspection UI",
+        "description": "Create the UI overlays and panels to display detailed information about selected star systems.",
+        "details": "Implement 'SystemNode' and 'WorldDetails' components. Add hover events to hexes to show summary tooltips. Add click events to open a detailed side panel or overlay showing full world stats (Atmosphere, Tags, Trade Codes, etc.). Implement the 'Secondary Worlds' and 'Points of Interest' display logic within the details panel.",
+        "testStrategy": "Click through various systems on the map and verify the details panel populates with the correct data corresponding to the clicked system. Test accessibility (keyboard navigation to systems).",
+        "priority": "medium",
+        "dependencies": [
+          3
+        ],
+        "status": "in-progress",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement SystemNode Component and Tooltips",
+            "description": "Create the visual representation of a star system on the map and implement hover tooltips for quick summary data.",
+            "dependencies": [],
+            "details": "Develop the 'SystemNode' React component to render the star graphic within the hex grid. Implement `onMouseEnter` and `onMouseLeave` events to trigger a floating tooltip displaying the System Name and Star Class. Ensure the tooltip position calculates correctly relative to the viewport.",
+            "status": "done",
+            "testStrategy": "Hover over various systems on the map to verify the tooltip appears with the correct name and disappears when the mouse leaves."
+          },
+          {
+            "id": 2,
+            "title": "System Selection State Management",
+            "description": "Implement the logic to handle system selection via click events and store the active system in the application state.",
+            "dependencies": [
+              1
+            ],
+            "details": "Update the Redux store (or local context) to include a `selectedSystemId` field. Add an `onClick` handler to the 'SystemNode' component that dispatches the selection action. Ensure clicking empty space or a close button clears the selection.",
+            "status": "done",
+            "testStrategy": "Click a system and verify the Redux DevTools show the correct ID in the state. Click away to verify the state clears."
+          },
+          {
+            "id": 3,
+            "title": "WorldDetails Panel - Core Layout & Stats",
+            "description": "Create the side panel UI to display the primary statistics of the selected world.",
+            "dependencies": [
+              2
+            ],
+            "details": "Develop the 'WorldDetails' component that slides in or appears when a system is selected. Bind it to the `selectedSystemId`. Display core attributes: System Name, Atmosphere, Temperature, Biosphere, Population, Tech Level, and Government type.",
+            "status": "done",
+            "testStrategy": "Select a system and verify the side panel opens. Check that the displayed text matches the data in the source JSON for that system."
+          },
+          {
+            "id": 4,
+            "title": "WorldDetails Panel - Extended Data & Lists",
+            "description": "Implement the display logic for complex data structures like World Tags, Trade Codes, and Points of Interest.",
+            "dependencies": [
+              3
+            ],
+            "details": "Extend the 'WorldDetails' component to render lists for World Tags (with tooltips for tag effects), Trade Codes, 'Secondary Worlds', and 'Points of Interest'. Handle cases where these arrays are empty gracefully.",
+            "status": "done",
+            "testStrategy": "Select a system with multiple tags and secondary worlds. Verify all items are rendered in the list. Select a system with no POIs to verify the section is hidden or shows 'None'."
+          },
+          {
+            "id": 5,
+            "title": "Accessibility & UI Polish",
+            "description": "Ensure the system inspection UI is accessible via keyboard and visually polished.",
+            "dependencies": [
+              3
+            ],
+            "details": "Add `tabIndex` to 'SystemNode' elements. Implement `onKeyDown` handlers to allow selecting a system via the Enter key. Ensure focus management moves to the 'WorldDetails' panel when opened and returns to the map when closed. Apply final CSS styling for transitions.",
+            "status": "done",
+            "testStrategy": "Navigate the map using only the Tab key. Select a system with Enter. Verify focus moves to the details panel. Close the panel with Esc and verify focus returns to the map."
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Faction Data Model & Creation Interface",
+        "description": "Implement the faction state slice and the user interface for creating and configuring factions.",
+        "details": "Define the 'Faction Schema' in Redux. Create the 'FactionCreation' interface allowing users to select Faction Types, Homeworld (from generated sector), Tags, and Goals. Implement logic to calculate initial attributes (HP, Force, Cunning, Wealth) based on type. Initialize the 'facCreds' and 'assets' array. Ensure unique IDs using UUID generation.",
+        "testStrategy": "Create multiple factions via the UI and inspect the Redux store to ensure attributes are calculated correctly and the homeworld is correctly linked to a system ID.",
+        "priority": "high",
+        "dependencies": [
+          2
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Define Faction Redux Slice and Types",
+            "description": "Create the initial Redux slice for factions and define the necessary TypeScript interfaces for the data model.",
+            "dependencies": [],
+            "details": "Define the `Faction` interface including fields for id, name, type, stats (HP, Force, Cunning, Wealth), tags, goals, homeworldId, assets array, and facCreds. Create `factionSlice.ts` with an initial empty state and an `addFaction` reducer to handle state updates.",
+            "status": "done",
+            "testStrategy": "Verify initial state is empty and the reducer accepts a payload matching the defined TypeScript schema without errors."
+          },
+          {
+            "id": 2,
+            "title": "Implement Faction Attribute Calculation Logic",
+            "description": "Develop utility functions to calculate initial faction statistics based on the selected Faction Type.",
+            "dependencies": [
+              1
+            ],
+            "details": "Create a helper function `calculateFactionStats(type)` that returns base HP, Force, Cunning, and Wealth values defined in the game rules. Implement UUID generation for unique faction IDs. Define constants for Faction Types and Tags.",
+            "status": "done",
+            "testStrategy": "Unit test the helper function with different faction types (e.g., Hegemony vs. Corporation) to ensure correct stat values are returned."
+          },
+          {
+            "id": 3,
+            "title": "Develop Faction Creation Form Component",
+            "description": "Build the user interface for inputting basic faction details such as name, type, tags, and goals.",
+            "dependencies": [
+              1
+            ],
+            "details": "Create `FactionCreationForm.tsx`. Use local state to manage inputs. Implement dropdowns for Faction Type and Tags based on constants. Ensure validation for required fields (Name length, Type selection).",
+            "status": "done",
+            "testStrategy": "Render the form and verify that inputs update local state and validation errors appear for empty required fields."
+          },
+          {
+            "id": 4,
+            "title": "Implement Homeworld Selection Logic",
+            "description": "Add functionality to the creation form to allow selecting a starting homeworld from existing generated systems.",
+            "dependencies": [
+              3
+            ],
+            "details": "Connect the form to the `sector` Redux slice to retrieve a list of generated systems. Create a selector input that stores the `systemId` as the `homeworld`. Display system names and coordinates in the selection list.",
+            "status": "done",
+            "testStrategy": "Mock the sector store with dummy systems and verify they appear correctly in the selection dropdown within the form."
+          },
+          {
+            "id": 5,
+            "title": "Integrate Faction Creation with Redux Store",
+            "description": "Wire up the form submission to generate the full faction object and dispatch it to the global store.",
+            "dependencies": [
+              2,
+              4
+            ],
+            "details": "Implement the `onSubmit` handler. Combine form data with `calculateFactionStats` results and a generated UUID. Dispatch the `addFaction` action. Initialize `assets` as an empty array and `facCreds` to the default starting value.",
+            "status": "done",
+            "testStrategy": "Submit the form and inspect the Redux DevTools to confirm a new Faction object is added to the state with all calculated fields and the correct homeworld link."
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "Asset System & Drag-and-Drop Management",
+        "description": "Develop the asset library, purchasing logic, and drag-and-drop placement system.",
+        "details": "Create the 'Asset Schema' and a library of static asset definitions (Force, Cunning, Wealth types). Implement 'AssetList' and 'FactionDashboard' components. Use React DnD to allow dragging assets from the dashboard onto the Sector Map systems. Implement validation logic (e.g., can only place if affordable, valid location). Deduct FacCreds upon purchase. Update the Faction slice with new asset instances.",
+        "testStrategy": "Test purchasing an asset (verify credits decrease). Test dragging an asset to a valid system (verify asset location updates). Test dragging to an invalid location (verify action is rejected).",
+        "priority": "high",
+        "dependencies": [
+          3,
+          5
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Define Asset Schema and Static Library",
+            "description": "Create the TypeScript interfaces and static data definitions for all available faction assets.",
+            "dependencies": [],
+            "details": "Define the `Asset` interface including properties for id, name, type (Force, Cunning, Wealth), cost, hp, attack, and tags. Create a static library file (e.g., `assetLibrary.ts`) exporting an array of all standard assets defined in the game rules. Ensure strict typing for asset categories.",
+            "status": "pending",
+            "testStrategy": "Unit test the static library to ensure all defined assets adhere to the schema and contain valid non-negative values for costs and stats."
+          },
+          {
+            "id": 2,
+            "title": "Implement Faction Redux Slice Actions for Assets",
+            "description": "Update the Redux store to handle asset state, including purchasing and placement logic.",
+            "dependencies": [
+              1
+            ],
+            "details": "Extend the `factionSlice` to include an `assets` array within the faction state. Create reducers for `addAsset` (deducts credits, adds asset instance) and `removeAsset`. Implement logic to track asset location (System ID) within the state object.",
+            "status": "pending",
+            "testStrategy": "Write unit tests for the reducer: verify that dispatching `addAsset` correctly reduces `facCreds` and increases the asset count in the state."
+          },
+          {
+            "id": 3,
+            "title": "Build FactionDashboard and AssetList Components",
+            "description": "Develop the UI components to display faction resources and the list of purchasable assets.",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Create a `FactionDashboard` container that connects to the Redux store to show current FacCreds. Implement an `AssetList` child component that maps through the static asset library and renders individual `AssetCard` components with their stats and costs.",
+            "status": "pending",
+            "testStrategy": "Render the dashboard with a mock state. Verify that the credit amount matches the store and that the correct number of asset cards are displayed."
+          },
+          {
+            "id": 4,
+            "title": "Integrate React DnD for Asset Interaction",
+            "description": "Implement the drag-and-drop providers and hooks to enable asset manipulation.",
+            "dependencies": [
+              3
+            ],
+            "details": "Wrap the application or dashboard in `DndProvider`. Use `useDrag` on `AssetCard` components to pass asset ID and cost as the drag payload. Update the `SystemNode` component (from the Map module) to use `useDrop`, accepting the 'ASSET' item type.",
+            "status": "pending",
+            "testStrategy": "Use React Testing Library or Cypress to simulate a drag event. Verify that the `isDragging` state triggers visual changes on the source component."
+          },
+          {
+            "id": 5,
+            "title": "Implement Placement Validation and Purchase Logic",
+            "description": "Connect the drop event to business logic to validate and finalize asset purchases.",
+            "dependencies": [
+              2,
+              4
+            ],
+            "details": "In the `onDrop` handler of the System node, implement validation checks: Ensure the faction has enough credits and the system is a valid target. If valid, dispatch the `addAsset` Redux action with the specific System ID. If invalid, trigger a UI notification.",
+            "status": "pending",
+            "testStrategy": "Integration test: Attempt to drag an asset to a system with insufficient credits (expect no change). Drag to a valid system with sufficient credits (expect credit deduction and asset appearance)."
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "title": "Turn Management & Economic Engine",
+        "description": "Implement the core game loop, including income generation, maintenance, and action phases.",
+        "details": "Create a 'TurnManager' service/component. Implement the state machine for phases: Income -> Maintenance -> Action -> News. Logic for Income Phase: Calculate Wealth + Asset bonuses. Logic for Maintenance: Deduct upkeep costs. Logic for Action Phase: Lock UI to single action selection. Implement 'Undo/Redo' functionality using Immer patches or Redux history.",
+        "testStrategy": "Simulate a full turn. Verify resources increase during Income and decrease during Maintenance. Verify the turn counter increments and state saves correctly.",
+        "priority": "high",
+        "dependencies": [
+          6
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement TurnManager State Machine",
+            "description": "Create the Redux slice and state machine to manage turn counters and phase transitions.",
+            "dependencies": [],
+            "details": "Define the initial state with `turn: 1` and `phase: 'Income'`. Create reducers for `advancePhase` that cycle through Income -> Maintenance -> Action -> News. Ensure the turn counter increments only when transitioning from News back to Income. Expose selectors for the current phase and turn number.",
+            "status": "pending",
+            "testStrategy": "Unit test the reducer to verify the phase cycle order and ensure the turn counter increments correctly after a full cycle."
+          },
+          {
+            "id": 2,
+            "title": "Develop Income Phase Logic",
+            "description": "Implement the calculation engine for generating faction credits based on wealth and assets.",
+            "dependencies": [
+              1
+            ],
+            "details": "Create a thunk or saga triggered on entering the 'Income' phase. It should query the Asset Registry (from Task 6) for the current faction's assets, sum their income values, add the base Faction Wealth, and dispatch an update to increase the Faction's credit balance.",
+            "status": "pending",
+            "testStrategy": "Mock a state with specific assets (e.g., 2 Wealth assets). Trigger the Income phase and assert that the credit balance increases by the expected amount."
+          },
+          {
+            "id": 3,
+            "title": "Develop Maintenance Phase Logic",
+            "description": "Implement the logic to calculate and deduct upkeep costs for existing assets.",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Create logic triggered on entering the 'Maintenance' phase. Calculate the total upkeep cost of all deployed assets. Deduct this amount from the Faction's credits. Implement a check for negative balances (bankruptcy) which may trigger a forced asset sale or penalty state (to be defined).",
+            "status": "pending",
+            "testStrategy": "Mock a state with high-upkeep assets. Trigger the Maintenance phase and verify credits are deducted. Verify behavior when upkeep exceeds current credits."
+          },
+          {
+            "id": 4,
+            "title": "Implement Action Phase Constraints",
+            "description": "Create the logic to lock the UI and manage the single-action limitation per turn.",
+            "dependencies": [
+              1
+            ],
+            "details": "In the 'Action' phase, track whether an action has been 'staged' or 'committed'. If an action (like moving a unit or buying an asset) is staged, lock other UI elements to prevent concurrent actions. Provide a 'Commit' button to finalize the action and move to the News phase.",
+            "status": "pending",
+            "testStrategy": "Simulate the Action phase. Perform one action. Verify that attempting a second distinct action is blocked until the turn is advanced."
+          },
+          {
+            "id": 5,
+            "title": "Implement Undo/Redo System",
+            "description": "Integrate history management to allow players to revert actions before committing the turn.",
+            "dependencies": [
+              4
+            ],
+            "details": "Utilize `immer` patches or a library like `redux-undo` specifically for the Action phase slice. Record the state before an action is applied. Create 'Undo' and 'Redo' UI controls that are enabled only during the Action phase before the 'Commit' event clears the history stack.",
+            "status": "pending",
+            "testStrategy": "Perform a game action (e.g., move asset). Verify state change. Click Undo. Verify state reverts to original position. Click Redo. Verify state returns to new position."
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "title": "Conflict Resolution Engine",
+        "description": "Implement the mathematical logic and UI for combat and asset interactions.",
+        "details": "Develop the 'CombatResolver' logic. Implement the 1d10 + Attribute vs 1d10 + Attribute formula. Handle damage application to Asset HP and Faction HP. Implement Counterattack logic. Create the 'Combat UI' modal to select Attacker, Target System, and Target Asset. Display odds before confirmation. Use Framer Motion for simple battle animations/feedback.",
+        "testStrategy": "Unit test the combat math with fixed seeds to ensure rules compliance (e.g., Force vs Force modifiers). Test the UI flow: Select Attack -> Confirm -> Result -> State Update.",
+        "priority": "high",
+        "dependencies": [
+          7
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement Combat Math Utility",
+            "description": "Create the core mathematical functions for combat resolution including dice rolls and modifiers.",
+            "dependencies": [],
+            "details": "Develop a `CombatResolver` utility module. Implement the formula: `1d10 + Attribute` (Attacker) vs `1d10 + Attribute` (Defender). Include functions to calculate hit margins and determine final damage values based on asset stats.",
+            "status": "pending",
+            "testStrategy": "Write unit tests with mocked random number generators (fixed seeds) to verify that the math correctly handles edge cases like ties or critical failures."
+          },
+          {
+            "id": 2,
+            "title": "Combat State Management (Redux)",
+            "description": "Implement Redux slices and reducers to handle damage application and asset destruction.",
+            "dependencies": [
+              1
+            ],
+            "details": "Create Redux actions for `inflictDamage`. Implement logic to reduce Asset HP in the store. If Asset HP drops to 0 or below, trigger asset removal logic and apply overflow damage to the owning Faction's HP.",
+            "status": "pending",
+            "testStrategy": "Dispatch damage actions to the Redux store and assert that the specific Asset's HP decreases and is removed from the state when destroyed."
+          },
+          {
+            "id": 3,
+            "title": "Combat Setup Modal & Targeting UI",
+            "description": "Build the user interface for selecting combat participants and previewing the engagement.",
+            "dependencies": [
+              1
+            ],
+            "details": "Create a `CombatModal` component. Implement form controls to select the Attacking Asset, Target System, and Target Asset. Integrate the math utility to display 'Win Chance' or 'Odds' dynamically as selections change.",
+            "status": "pending",
+            "testStrategy": "Mount the modal and verify that valid targets are populated in the dropdowns and that the odds calculation updates when the target changes."
+          },
+          {
+            "id": 4,
+            "title": "Combat Animation & Result Feedback",
+            "description": "Implement visual feedback for the combat action using Framer Motion to show rolls and results.",
+            "dependencies": [
+              3
+            ],
+            "details": "Use Framer Motion to create a sequence: 1. Dice roll animation, 2. Display of raw numbers + modifiers, 3. 'Hit' or 'Miss' visual cue, 4. Health bar depletion animation. Ensure the UI blocks interaction during animation.",
+            "status": "pending",
+            "testStrategy": "Visual inspection of the animation sequence. Verify that the displayed dice results match the internal logic calculations."
+          },
+          {
+            "id": 5,
+            "title": "Counterattack Logic & Turn Integration",
+            "description": "Implement the automatic counterattack mechanic and finalize the combat action loop.",
+            "dependencies": [
+              2,
+              4
+            ],
+            "details": "Implement logic to check if the defender survives the initial hit. If eligible, trigger a simplified reverse combat resolution (Counterattack). Deduct the Action Point cost from the active player and close the modal.",
+            "status": "pending",
+            "testStrategy": "Simulate a combat scenario where the defender survives. Verify that the attacker takes damage in return and that the turn state is updated correctly."
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "title": "Narrative Generation & News Feed",
+        "description": "Create the system that generates narrative text based on faction actions and game events.",
+        "details": "Implement the 'NewsFeed' component. Create a 'NarrativeGenerator' service that takes an action result (e.g., 'Attack Successful') and context (Faction Tags, World Tags) to generate flavor text. Store history of events in the Redux state. Display these events in a scrollable feed in the UI.",
+        "testStrategy": "Perform various game actions (Move, Attack, Buy) and verify that a corresponding, coherent news item appears in the feed.",
+        "priority": "medium",
+        "dependencies": [
+          7,
+          8
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement Narrative Redux Slice",
+            "description": "Create the Redux slice to store the history of game events and narrative logs.",
+            "dependencies": [],
+            "details": "Define `narrativeSlice` with an initial state containing an empty `logs` array. Create actions like `addLogEntry` which accepts a payload structure `{ id, timestamp, text, type, relatedEntityIds }`. Configure the reducer to append new logs to the start or end of the array based on UI requirements. Export selectors for retrieving the log history.",
+            "status": "pending",
+            "testStrategy": "Unit test the reducer to ensure `addLogEntry` correctly updates the state and maintains immutability."
+          },
+          {
+            "id": 2,
+            "title": "Create Narrative Generator Service",
+            "description": "Develop the core utility service that constructs sentences based on action results.",
+            "dependencies": [],
+            "details": "Create `NarrativeGenerator.js`. Implement a function `generateLog(actionType, actor, target, result)` that selects from a library of string templates. For example, if action is 'Attack' and result is 'Success', return '{ActorName} successfully assaulted {TargetName}'. Include fallback templates for undefined actions.",
+            "status": "pending",
+            "testStrategy": "Unit test the service with mock inputs to verify that valid strings are returned for all supported action types."
+          },
+          {
+            "id": 3,
+            "title": "Implement Context-Aware Flavor Text",
+            "description": "Enhance the generator to incorporate Faction and World tags into the narrative.",
+            "dependencies": [
+              2
+            ],
+            "details": "Expand `NarrativeGenerator` to accept context objects (Faction Tags, World Tags). Implement logic to check for specific tags (e.g., 'Fanatical', 'Warlike', 'Radioactive') and prioritize tag-specific templates over generic ones. For instance, a 'Savage' faction attacking might trigger a more violent description.",
+            "status": "pending",
+            "testStrategy": "Pass specific tags into the generator and assert that the output string matches the expected flavor text associated with those tags."
+          },
+          {
+            "id": 4,
+            "title": "Develop NewsFeed UI Component",
+            "description": "Create the visual component to display the scrollable list of narrative events.",
+            "dependencies": [
+              1
+            ],
+            "details": "Build `NewsFeed.tsx`. Use `useSelector` to fetch logs from the narrative slice. Map logs to list items. Implement a scrollable container with a fixed height. Apply conditional styling based on event type (e.g., red text for combat, green for trade). Ensure the feed handles empty states gracefully.",
+            "status": "pending",
+            "testStrategy": "Mount the component with a pre-populated Redux state and verify that all log entries are rendered with the correct styles."
+          },
+          {
+            "id": 5,
+            "title": "Integrate Narrative Generation with Actions",
+            "description": "Hook the narrative generation logic into the main game action thunks.",
+            "dependencies": [
+              1,
+              3
+            ],
+            "details": "Update existing game action thunks (Move, Attack, Buy) to call `NarrativeGenerator` upon completion. Pass the relevant actor, target, and context data to the generator. Dispatch the resulting text string to the `narrativeSlice` via `addLogEntry`. Ensure system errors are also logged as narrative events where appropriate.",
+            "status": "pending",
+            "testStrategy": "Perform a game action (e.g., move a unit) and verify that the `narrativeSlice` state increases by one and contains the expected text."
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "title": "Persistence & Save System",
+        "description": "Implement local storage saving, auto-save triggers, and JSON import/export functionality.",
+        "details": "Create a 'SaveManager' service. Subscribe to Redux store changes to trigger auto-saves to LocalStorage on turn completion. Implement 'Export to JSON' to download the full state (Sector + Factions). Implement 'Import from JSON' to hydrate the Redux store. Ensure versioning is included in the metadata to handle future schema changes.",
+        "testStrategy": "Play a session, close the browser, and reopen to verify state is restored. Export a save file, clear local storage, and import the file to verify full state recovery.",
+        "priority": "medium",
+        "dependencies": [
+          5,
+          7
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Define Save Schema and SaveManager Service",
+            "description": "Define the data structure for save files including versioning metadata and implement the core SaveManager service.",
+            "dependencies": [],
+            "details": "Create a `SaveManager` class or module. Define a TypeScript interface for the save payload including `version`, `timestamp`, `sector`, and `factions`. Implement `serialize(state)` and `deserialize(jsonString)` methods. Ensure the version number is configurable to handle future migrations.",
+            "status": "pending",
+            "testStrategy": "Unit test the serialize and deserialize methods with mock state data to ensure data integrity and correct schema structure."
+          },
+          {
+            "id": 2,
+            "title": "Implement LocalStorage Auto-Save Middleware",
+            "description": "Develop specific logic to automatically save the application state to the browser's LocalStorage upon specific game events.",
+            "dependencies": [
+              1
+            ],
+            "details": "Develop a Redux middleware or use `store.subscribe` to listen for critical actions such as `TURN_COMPLETED` or `ASSET_PURCHASED`. When triggered, invoke `SaveManager.serialize` and write the result to `localStorage.setItem('gameState')`. Implement a debounce mechanism to prevent performance issues.",
+            "status": "pending",
+            "testStrategy": "Trigger a state change in the application and verify via DevTools that the `gameState` key in LocalStorage is updated with the correct JSON string."
+          },
+          {
+            "id": 3,
+            "title": "Develop JSON Export Functionality",
+            "description": "Implement the logic to generate a downloadable JSON file representing the current game state for user backup.",
+            "dependencies": [
+              1
+            ],
+            "details": "Create an `exportSave` function within the SaveManager. This function should retrieve the current state, serialize it, create a `Blob` with type `application/json`, and programmatically trigger an anchor tag click to download the file. The filename should include the current date and time.",
+            "status": "pending",
+            "testStrategy": "Invoke the export function and verify that a file named with the correct pattern is downloaded and contains valid JSON data."
+          },
+          {
+            "id": 4,
+            "title": "Develop JSON Import and State Hydration",
+            "description": "Implement the logic to read a user-uploaded JSON file, validate its contents, and replace the current application state.",
+            "dependencies": [
+              1
+            ],
+            "details": "Create an `importSave` function that accepts a File object. Use `FileReader` to read the text. Parse the JSON and validate the `version` metadata. Create a Redux action `HYDRATE_STATE` and a corresponding reducer case to replace the `sector` and `factions` slices with the loaded data.",
+            "status": "pending",
+            "testStrategy": "Upload a valid JSON save file and verify the Redux store updates to match the file content. Upload an invalid file to test error handling."
+          },
+          {
+            "id": 5,
+            "title": "Create Persistence UI and Error Handling",
+            "description": "Build the user interface components for importing and exporting saves and handle potential errors during the process.",
+            "dependencies": [
+              3,
+              4
+            ],
+            "details": "Develop a `SaveMenu` component containing 'Export Data' and 'Import Data' buttons. Connect the Import button to a hidden file input. Implement error handling to display toast notifications if the imported file is corrupt, has an invalid version, or if LocalStorage quota is exceeded.",
+            "status": "pending",
+            "testStrategy": "Manually test the UI buttons. Verify that clicking Export downloads a file and clicking Import opens the file picker and successfully loads a save."
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "created": "2025-11-23T17:31:41.933Z",
+      "updated": "2025-11-23T21:50:36.659Z",
+      "description": "Tasks for master context"
+    }
+  }
+}
